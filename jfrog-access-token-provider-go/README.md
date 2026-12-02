@@ -2,6 +2,8 @@
 
 This is an example Go application designed to run as an IBM Cloud Code Engine [job](https://cloud.ibm.com/docs/codeengine?topic=codeengine-job-plan) for IBM Cloud Secrets Manager [custom credentials](https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-getting-started) secret type. This job dynamically generates credentials for the JFrog platform.
 
+> **Note:** Before you build and deploy the provider you must first edit the hardcoded `AllowedJfrogURLs` list in [`internal/job/allowed_jfrog_urls.go`](internal/job/allowed_jfrog_urls.go). See note below.
+
 ## Overview
 
 When triggered by Secrets Manager, the job performs two main operations:
@@ -41,6 +43,10 @@ The job custom environment variables are defined in: [job_config.json](./job_con
 |------------------------|---------------------------------------------------------------------------------------|
 | `SMIN_LOGIN_SECRET_ID` | Arbitrary secret ID containing the login credentials to the JFrog platform            |
 | `SMIN_JFROG_BASE_URL`  | Your JFrog platform base URL. For example: https://<JFROG_PLATFORM_URL>:<ROUTER_PORT> |
+
+> **Note - `SMIN_JFROG_BASE_URL` is restricted by an allowlist.**
+> For increased security, `SMIN_JFROG_BASE_URL` is only accepted if it matches an entry in the hardcoded `AllowedJfrogURLs` list in [`internal/job/allowed_jfrog_urls.go`](internal/job/allowed_jfrog_urls.go).
+> The existing allowed list is provided as an example only. Before you build and deploy the provider you must first edit this list to include one or more JFrog base URLs that are valid in your configuration.
 
 ##### Optional Parameters
 
