@@ -46,7 +46,7 @@ The job custom environment variables are defined in: [job_config.json](./job_con
 
 > **Note - `SMIN_JFROG_BASE_URL` is restricted by an allowlist.**
 > For increased security, `SMIN_JFROG_BASE_URL` is only accepted if it matches an entry in the hardcoded `AllowedJfrogURLs` list in [`internal/job/allowed_jfrog_urls.go`](internal/job/allowed_jfrog_urls.go).
-> The existing allowed list is provided as an example only. Before you build and deploy the provider you must first edit this list to include one or more JFrog base URLs that are valid in your configuration.
+> The list is currently empty. Before you build and deploy the provider you must first edit this list to include one or more JFrog base URLs that are valid in your configuration.
 
 ##### Optional Parameters
 

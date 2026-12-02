@@ -6,10 +6,14 @@ package job
 // SMIN_JFROG_BASE_URL is supplied by whoever creates the secret, so it must never be trusted as-is.
 // It is only accepted if it matches one of the entries below.
 //
-// The allowed list below is provided as an example only. You must edit this list to include one or
+// The allowed list below is currently empty. You must edit this list to include one or
 // more JFrog base URLs that are valid in your configuration.
-var AllowedJfrogURLs = []string{
-	"https://your_server_name.jfrog.io",
-	"https://server_name.your_company.com",
-	"https://server_name.your_company.com:8082",
-}
+
+// ****** Example ******
+//var AllowedJfrogURLs = []string{
+//	"https://your_server_name.jfrog.io",
+//	"https://server_name.your_company.com",
+//	"https://server_name.your_company.com:8082",
+//}
+
+var AllowedJfrogURLs = []string{}

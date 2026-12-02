@@ -20,6 +20,10 @@ func resolveJfrogURL(userURL string) (string, error) {
 		return "", fmt.Errorf("the value of SMIN_JFROG_BASE_URL (%q) is not a valid JFrog base URL: %s", userURL, err.Error())
 	}
 
+	if len(AllowedJfrogURLs) == 0 {
+		return "", fmt.Errorf("the list of allowed JFrog base URLs is empty")
+	}
+
 	for _, allowed := range AllowedJfrogURLs {
 		if canonical == strings.ToLower(strings.TrimSuffix(allowed, "/")) {
 			return allowed, nil
