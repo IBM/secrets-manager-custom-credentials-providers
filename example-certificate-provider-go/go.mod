@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/IBM/go-sdk-core/v5 v5.25.4
-	github.com/IBM/secrets-manager-go-sdk/v2 v2.0.27
+	github.com/IBM/secrets-manager-go-sdk/v2 v2.0.28
 	github.com/go-playground/validator v9.31.0+incompatible
 	github.com/stretchr/testify v1.12.1
 )
